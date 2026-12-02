@@ -104,20 +104,18 @@ flowchart TD
 
 ## AI-assisted development
 
-The team works with AI coding agents (Claude Code, Cursor, Antigravity). To let them navigate twenty repositories without flooding their context, the workspace exposes code-graph tools over the **Model Context Protocol (MCP)**:
+The team works with AI coding agents (Claude Code, Cursor, Antigravity). To let them navigate every repository without flooding their context, the workspace exposes a code-graph tool over the **Model Context Protocol (MCP)**:
 
-- [**`mcp-meta-indexer`**](https://github.com/Volontariapp/mcp-meta-indexer): an MCP server written in **Rust**, kept in sync with the code by a `git-sync` sidecar. It answers code searches with Tree-sitter extracts, resolves who imports a package, maps asynchronous flows and gRPC calls, and searches the architecture docs.
 - **`mesh-mcp`**: a local analyzer configured in [`meta`](https://github.com/Volontariapp/meta) (`.agents/mesh-mcp.toml`) that indexes every cloned repository into one graph of packages, gRPC contracts and event flows (`smart_search`, `find_dependents`, `analyze_impact`, `analyze_grpc`, `diff_mesh`, `search_docs`, `visualize_mesh`).
 
 Agents also follow **skills** versioned in `meta` (`.agents/skills/volontariapp-*`), playbooks that a learning loop keeps in step with the code.
 
 ## Repositories
 
-### Documentation and AI tooling
+### Documentation
 | Repository | Role |
 |---|---|
 | [**docs**](https://github.com/Volontariapp/docs) | C4 architecture documentation and design records per feature (ranking, storage, badges, account deletion, live events). |
-| [**mcp-meta-indexer**](https://github.com/Volontariapp/mcp-meta-indexer) | Rust MCP server for AST indexing and causal analysis of the codebase. |
 
 ### Entry points
 | Repository | Role |
@@ -150,7 +148,6 @@ Agents also follow **skills** versioned in `meta` (`.agents/skills/volontariapp-
 | [**proto-registry**](https://github.com/Volontariapp/proto-registry) | Single source of truth for the Protocol Buffers (gRPC) contracts. |
 | [**deploy**](https://github.com/Volontariapp/deploy) | GitOps source of truth: Kubernetes (K3s), ArgoCD, cluster security. |
 | [**ci-tools**](https://github.com/Volontariapp/ci-tools) | Shared GitHub Actions workflows and the local Docker Compose stack. |
-| [**changelog-checker**](https://github.com/Volontariapp/changelog-checker) | CLI that checks versions and changelogs. |
 | [**traffic-simulator**](https://github.com/Volontariapp/traffic-simulator) | Synthetic users and live activity across Paris, plus the load ramp used to size the platform. |
 | [**meta**](https://github.com/Volontariapp/meta) | Umbrella repository: onboarding, local environment, agent skills and rules. |
 
